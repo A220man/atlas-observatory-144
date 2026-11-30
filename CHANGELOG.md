@@ -1,6 +1,16 @@
 # Changelog
 
+## 1.8.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.7.0 (work in progress)
+
+# Changelog
+
 ## 1.7.0 — work-in-progress checkpoint
+
+- hook-integration: add bounded, fail-open worker liveness probe (`worker_available()`) with loopback host fallback (`127.0.0.1`, then `[::1]`); `localhost` is no longer probed, fixing false "worker unavailable" on hosts where it resolves to `::1` first. Probe budget capped at 1s.
 
 Partial code published for continued development. Known issues: STATUS.md.
 

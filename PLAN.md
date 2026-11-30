@@ -57,6 +57,7 @@ Acceptance:
 - Hook wrapper adds <60ms overhead on Unix, <300ms on Windows
 - Worker unavailable returns {continue:true} exit 0, never exit 2
 - No login shell spawn in common path
+- Availability probe is bounded (<1s) and falls back across loopback hosts (127.0.0.1, then [::1]); localhost is never probed
 
 Implementation: `backend/hook_wrapper.py`
 
