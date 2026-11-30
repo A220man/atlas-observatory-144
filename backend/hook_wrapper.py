@@ -14,6 +14,44 @@ from pathlib import Path
 API_BASE = os.environ.get("CLAUDE_MEM_API_BASE", "http://127.0.0.1:8000")
 TIMEOUT_MS = int(os.environ.get("CLAUDE_MEM_HOOK_TIMEOUT_MS", "5000"))
 
+# A hook must never block the harness. The availability probe is capped well
+# below the wire timeout so a wedged or wrong-family listener degrades in
+# bounded time instead of consuming the whole hook budget.
+PROBE_TIMEOUT_S = min(TIMEOUT_MS / 1000.0, 1.0)
+
+
+def api_candidates() -> list:
+    """Worker base URLs to probe, in preference order.
+
+    ``localhost`` is never used: on hosts where it resolves to ``::1`` first a
+    worker bound to ``127.0.0.1`` would look permanently unreachable. An
+    explicit ``CLAUDE_MEM_API_BASE`` is tried verbatim, then the loopback
+    literal, then the IPv6 loopback as a last resort.
+    """
+    candidates = []
+    for base in (API_BASE, "http://127.0.0.1:8000", "http://[::1]:8000"):
+        if base not in candidates:
+            candidates.append(base)
+    return candidates
+
+
+async def worker_available() -> bool:
+    """Bounded, fail-open liveness probe. Never raises, never blocks long."""
+    try:
+        import httpx
+    except Exception:
+        return False
+    timeout = PROBE_TIMEOUT_S
+    for base in api_candidates():
+        try:
+            async with httpx.AsyncClient(timeout=timeout) as client:
+                resp = await client.get(f"{base}/health")
+            if resp.status_code == 200 and resp.json().get("status") == "ok":
+                return True
+        except Exception:
+            continue
+    return False
+
 def fallback_response(reason: str) -> str:
     """Always return continue=true with exit 0."""
     return json.dumps({"continue": True, "suppressOutput": True, "reason": reason})
