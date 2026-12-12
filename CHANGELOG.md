@@ -1,16 +1,20 @@
 # Changelog
 
-## 1.10.0 — work-in-progress checkpoint
+## 1.11.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.10.0 — work-in-progress checkpoint
+
+hook-integration: add bounded, fail-open worker liveness probe with loopback host fallback; localhost no longer probed. 1s probe budget.. Known issues: STATUS.md.
 
 ## 1.9.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+hook-integration: add bounded, fail-open worker liveness probe with loopback host fallback; localhost no longer probed. 1s probe budget.. Known issues: STATUS.md.
 
 ## 1.8.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+hook-integration: add bounded, fail-open worker liveness probe with loopback host fallback; localhost no longer probed. 1s probe budget.. Known issues: STATUS.md.
 
 ## 1.7.0 (work in progress)
 
@@ -20,11 +24,11 @@ Partial code published for continued development. Known issues: STATUS.md.
 
 - hook-integration: add bounded, fail-open worker liveness probe (`worker_available()`) with loopback host fallback (`127.0.0.1`, then `[::1]`); `localhost` is no longer probed, fixing false "worker unavailable" on hosts where it resolves to `::1` first. Probe budget capped at 1s.
 
-Partial code published for continued development. Known issues: STATUS.md.
+hook-integration: add bounded, fail-open worker liveness probe with loopback host fallback; localhost no longer probed. 1s probe budget.. Known issues: STATUS.md.
 
 ## 1.6.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+hook-integration: add bounded, fail-open worker liveness probe with loopback host fallback; localhost no longer probed. 1s probe budget.. Known issues: STATUS.md.
 
 ### hook-integration (in_progress)
 - Hook wrapper honors `CLAUDE_MEM_DISABLE` / `CLAUDE_MEM_DISABLE_TOOL_HOOKS`: zero-work short-circuit returning {continue:true} exit 0 before stdin read.
@@ -32,23 +36,23 @@ Partial code published for continued development. Known issues: STATUS.md.
 
 ## 1.5.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+hook-integration: add bounded, fail-open worker liveness probe with loopback host fallback; localhost no longer probed. 1s probe budget.. Known issues: STATUS.md.
 
 ## 1.4.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+hook-integration: add bounded, fail-open worker liveness probe with loopback host fallback; localhost no longer probed. 1s probe budget.. Known issues: STATUS.md.
 
 ## 1.3.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+hook-integration: add bounded, fail-open worker liveness probe with loopback host fallback; localhost no longer probed. 1s probe budget.. Known issues: STATUS.md.
 
 ## 1.2.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+hook-integration: add bounded, fail-open worker liveness probe with loopback host fallback; localhost no longer probed. 1s probe budget.. Known issues: STATUS.md.
 
 ## 1.1.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
+hook-integration: add bounded, fail-open worker liveness probe with loopback host fallback; localhost no longer probed. 1s probe budget.. Known issues: STATUS.md.
 
 ## 1.0.0 — work-in-progress checkpoint
 
@@ -75,4 +79,4 @@ Partial code published for continued development. Known issues: STATUS.md.
 - Context injection retrieves relevant observations for a query
 - Tests: backend/test_main.py (2 passing), test_backend.py (integration passing)
 
-Partial code published for continued development. Known issues: STATUS.md.
+hook-integration: add bounded, fail-open worker liveness probe with loopback host fallback; localhost no longer probed. 1s probe budget.. Known issues: STATUS.md.
