@@ -59,7 +59,7 @@
     {
       "id": "hook-integration",
       "title": "Hook Integration: thin, fail-open Claude Code hooks",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Hook wrapper adds <60ms overhead on Unix, <300ms on Windows",
         "Worker unavailable returns {continue:true} exit 0, never exit 2",

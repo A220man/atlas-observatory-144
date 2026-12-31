@@ -51,7 +51,7 @@ Tests: `backend/test_main.py`, `test_backend.py`
 
 ### hook-integration — Hook Integration: thin, fail-open Claude Code hooks
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Hook wrapper adds <60ms overhead on Unix, <300ms on Windows
